@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: service-client
+  profiles:
+    active: eureka  # Changer à 'consul' pour utiliser Consul
+
+server:
+  port: 8082
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# Feign Configuration
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+

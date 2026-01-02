@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: service-voiture
+  profiles:
+    active: eureka  # Changer à 'consul' pour utiliser Consul
+
+server:
+  port: 8081
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+

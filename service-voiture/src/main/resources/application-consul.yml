@@ -1,0 +1,17 @@
+# Configuration pour Consul
+spring:
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        enabled: true
+        health-check-path: /actuator/health
+        health-check-interval: 10s
+        instance-id: ${spring.application.name}:${spring.application.instance-id:${random.value}}
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+
